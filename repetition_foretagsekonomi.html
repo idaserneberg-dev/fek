@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repetition av allt vi lärt oss i företagsekonomi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #fdfaf4;
+    --accent: #c8553d;
+    --accent-soft: #f2c57c;
+    --blue: #2e5c8a;
+    --green: #4a7c59;
+    --purple: #6b4a7c;
+    --orange: #d4843a;
+    --rule: #d9d2c2;
+    --soft-bg: #f5efe0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: #eae4d6;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 30px auto;
+    background: var(--paper);
+    padding: 48px 56px 64px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border-radius: 2px;
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .title-block .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .title-block h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.1;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .title-block h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .intro {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: #4a4a5e;
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  .fact-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 22px;
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 var(--accent-soft);
+  }
+
+  .fact-box::before {
+    content: "SÅ HÄR ARBETAR DU";
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--accent-soft);
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 10px;
+  }
+
+  .fact-box ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e8e4d6;
+  }
+
+  .fact-box ol li {
+    margin-bottom: 8px;
+  }
+
+  .fact-box ol li strong {
+    color: var(--accent-soft);
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+  }
+
+  .fact-box .quiet-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 11px;
+    color: #c8c4b8;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--soft-bg);
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin: 0 0 36px;
+  }
+
+  .toc h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    margin: 0 0 14px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .toc-item {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .toc-item .toc-num {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 22px;
+    margin-bottom: 6px;
+  }
+
+  .toc-item .toc-name {
+    font-family: 'Fraunces', serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* SECTION */
+  .section {
+    margin: 40px 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .section-head {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 22px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .section-head .num {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent-soft);
+    line-height: 1;
+  }
+
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+  }
+
+  .section-body {
+    padding: 22px 26px;
+  }
+
+  /* Question block */
+  .qblock {
+    margin-bottom: 24px;
+  }
+
+  .qblock:last-child { margin-bottom: 0; }
+
+  .qblock-num {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    line-height: 28px;
+    text-align: center;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  .qblock-title {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline;
+  }
+
+  .qblock-prompt {
+    font-family: 'Fraunces', serif;
+    font-size: 14.5px;
+    color: #4a4a5e;
+    margin: 8px 0 10px 0;
+    line-height: 1.5;
+  }
+
+  .qblock textarea {
+    width: 100%;
+    min-height: 90px;
+    font-family: 'Fraunces', serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    background: #fffdf6;
+    color: var(--ink);
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+
+  .qblock textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .qblock input.short {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 7px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink);
+    margin-right: 6px;
+    margin-bottom: 6px;
+    width: 150px;
+    text-align: right;
+  }
+
+  .qblock input.short:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  /* Pyramider */
+  .pyramid-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 14px 0;
+  }
+
+  .pyramid {
+    background: #fffdf6;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    padding: 16px;
+  }
+
+  .pyramid h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    margin: 0 0 12px;
+    text-align: center;
+  }
+
+  .pyramid h4.in { color: var(--green); }
+  .pyramid h4.out { color: var(--accent); }
+
+  .pyramid-step {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+  }
+
+  .pyramid-step strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .pyramid-step small {
+    display: block;
+    font-size: 11px;
+    color: #7a7a8c;
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* 4P-card */
+  .four-p {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .p-card {
+    background: var(--soft-bg);
+    border-radius: 3px;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1.5px solid var(--ink);
+  }
+
+  .p-card .p-letter {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .p-card .p-en {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .p-card .p-sv {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    color: #5a5a6e;
+    margin-top: 2px;
+  }
+
+  /* Formelruta */
+  .formula-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 22px;
+    border-radius: 4px;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .formula-card .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--accent-soft);
+    margin-bottom: 10px;
+  }
+
+  .formula-card .formula {
+    color: var(--paper);
+  }
+
+  .formula-card .formula strong {
+    color: var(--accent-soft);
+  }
+
+  /* RESULTATDIAGRAM */
+  .result-diagram {
+    background: #fffdf6;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    padding: 18px;
+    margin: 14px 0;
+  }
+
+  .result-diagram h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    margin: 0 0 10px;
+    text-align: center;
+  }
+
+  .result-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .result-diagram .legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+    font-family: 'Fraunces', serif;
+    font-size: 12.5px;
+  }
+
+  .result-diagram .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .result-diagram .legend .swatch {
+    display: inline-block;
+    width: 22px;
+    height: 3px;
+  }
+
+  /* Facit-knapp */
+  .facit-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border: 2px solid var(--green);
+    background: var(--paper);
+    color: var(--green);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+    margin-top: 10px;
+  }
+
+  .facit-btn:hover { background: var(--green); color: white; }
+
+  .facit-content {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: #f0f7f2;
+    border-left: 4px solid var(--green);
+    border-radius: 0 3px 3px 0;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .facit-content.visible { display: block; }
+
+  .facit-content .facit-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .facit-content p {
+    margin: 0 0 8px;
+  }
+
+  .facit-content p:last-child { margin-bottom: 0; }
+
+  .facit-content strong {
+    color: var(--ink);
+  }
+
+  /* Selvtest */
+  .selftest {
+    margin: 40px 0;
+  }
+
+  .selftest-q {
+    background: #fffdf6;
+    border: 1.5px solid var(--purple);
+    border-left-width: 4px;
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+
+  .selftest-q .qr-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+
+  .selftest-q .qr-text {
+    font-family: 'Fraunces', serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .qr-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .qr-btn {
+    font-family: 'Fraunces', serif;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--purple);
+    background: var(--paper);
+    color: var(--purple);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.12s;
+  }
+
+  .qr-btn:hover { background: var(--purple); color: white; }
+  .qr-btn.correct { background: var(--green); border-color: var(--green); color: white; }
+  .qr-btn.incorrect { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .qr-explanation {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule);
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4a4a5e;
+  }
+
+  .qr-explanation.visible { display: block; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn:hover { background: var(--accent-soft); }
+
+  /* Mobile + utskrift */
+  @media (max-width: 760px) {
+    .page { padding: 28px 22px; margin: 12px; }
+    .header { grid-template-columns: 1fr; }
+    .title-block h1 { font-size: 26px; }
+    .toc-grid { grid-template-columns: repeat(2, 1fr); }
+    .pyramid-pair { grid-template-columns: 1fr; }
+    .four-p { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; max-width: 100%; padding: 20px; }
+    .controls, .facit-btn { display: none; }
+    textarea { min-height: 60px; border-color: var(--ink) !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="title-block">
+      <div class="eyebrow">Företagsekonomi · Repetition</div>
+      <h1>Repetition av allt vi lärt oss i <em>företagsekonomi</em></h1>
+      <p class="intro">Fem områden att repetera. Skriv allt du kan om varje del först, räkna ut uppgifterna, och kolla sedan facit för att fylla i luckor.</p>
+    </div>
+
+    <aside class="fact-box">
+      <ol>
+        <li><strong>Tänk själv.</strong> Skriv allt du kan utan att kolla i boken.</li>
+        <li><strong>Räkna ut.</strong> Lös uppgifterna med formlerna du redan kan.</li>
+        <li><strong>Kolla facit.</strong> Jämför och fyll i det du missade.</li>
+      </ol>
+      <div class="quiet-note">
+        Arbeta enskilt. Tyst. Du behöver inte komma ihåg allt; det viktiga är att du försöker minnas innan du kollar.
+      </div>
+    </aside>
+  </header>
+
+  <!-- INNEHÅLL -->
+  <div class="toc">
+    <h2>Innehåll</h2>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-num">1</span><div class="toc-name">Grundbegrepp &amp; resultat</div></div>
+      <div class="toc-item"><span class="toc-num">2</span><div class="toc-name">Marknadsföring</div></div>
+      <div class="toc-item"><span class="toc-num">3</span><div class="toc-name">Nollpunkten</div></div>
+      <div class="toc-item"><span class="toc-num">4</span><div class="toc-name">Pris &amp; moms</div></div>
+      <div class="toc-item"><span class="toc-num">5</span><div class="toc-name">Pålägg &amp; marginal</div></div>
+    </div>
+  </div>
+
+  <!-- ============ DEL 1 ============ -->
+  <section class="section">
+    <header class="section-head">
+      <span class="num">1</span>
+      <h2>Ekonomiska grundbegrepp &amp; resultat</h2>
+    </header>
+    <div class="section-body">
+
+      <p style="font-family: 'Fraunces', serif; font-size: 14.5px; color: #4a4a5e; margin-top: 0;">Pyramiderna visar hur pengarna rör sig in i företaget och ut ur företaget.</p>
+
+      <div class="pyramid-pair">
+        <div class="pyramid">
+          <h4 class="in">PENGAR IN</h4>
+          <div class="pyramid-step"><strong>Inbetalning</strong><small>pengar kommer in på kontot</small></div>
+          <div class="pyramid-step"><strong>Inkomst</strong><small>uppstår vid försäljning</small></div>
+          <div class="pyramid-step"><strong>Intäkt</strong><small>periodiserad inkomst</small></div>
+        </div>
+        <div class="pyramid">
+          <h4 class="out">PENGAR UT</h4>
+          <div class="pyramid-step"><strong>Utbetalning</strong><small>pengar lämnar kontot</small></div>
+          <div class="pyramid-step"><strong>Utgift</strong><small>uppstår vid inköp</small></div>
+          <div class="pyramid-step"><strong>Kostnad</strong><small>periodiserad utgift</small></div>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">1</span><span class="qblock-title">Förklara pyramiden för pengar in</span>
+        <p class="qblock-prompt">Skriv med egna ord vad som är skillnaden mellan inbetalning, inkomst och intäkt. Ge gärna ett exempel.</p>
+        <textarea placeholder="Skriv allt du kan."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1a')">Visa facit</button>
+        <div class="facit-content" id="f1a">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Inbetalning</strong> är när pengar faktiskt kommer in på kontot. Det kan vara från en försäljning, men också från ett banklån eller från ägaren som sätter in pengar.</p>
+          <p><strong>Inkomst</strong> uppstår när företaget säljer en vara eller tjänst, oavsett om kunden betalat ännu. Säljer du en tröja på faktura blir det en inkomst direkt; inbetalningen kommer först när kunden betalar.</p>
+          <p><strong>Intäkt</strong> är inkomsten periodiserad, alltså inkomsten räknad till en viss period (en månad, ett kvartal, ett år). Säljer du tröjan i mars är det en marsintäkt, även om kunden betalar i april.</p>
+          <p><strong>Exempel:</strong> 10 mars säljer du en tjänst på faktura för 5 000 kr (inkomst, intäkt mars). 5 april betalar kunden (inbetalning).</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">2</span><span class="qblock-title">Förklara pyramiden för pengar ut</span>
+        <p class="qblock-prompt">Förklara skillnaden mellan utbetalning, utgift och kostnad.</p>
+        <textarea placeholder="Skriv allt du kan."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1b')">Visa facit</button>
+        <div class="facit-content" id="f1b">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Utbetalning</strong> är när pengar lämnar kontot eller kassan. Det kan vara för att betala en faktura, betala lön, amortera ett lån, eller ett privatuttag.</p>
+          <p><strong>Utgift</strong> uppstår när företaget köper något, oavsett om betalningen skett ännu. Köper du varor på faktura blir det en utgift direkt; utbetalningen kommer när du betalar fakturan.</p>
+          <p><strong>Kostnad</strong> är utgiften periodiserad, alltså den räknas till en viss period.</p>
+          <p><strong>Exempel:</strong> 10 mars köper du varor på faktura för 3 000 kr (utgift, kostnad mars). 5 april betalar du fakturan (utbetalning).</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">3</span><span class="qblock-title">Hur räknar man ut resultatet?</span>
+        <p class="qblock-prompt">Skriv formeln. När går företaget med vinst? När med förlust?</p>
+        <textarea placeholder="Skriv formel och förklara."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1c')">Visa facit</button>
+        <div class="facit-content" id="f1c">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Resultat = Intäkter minus Kostnader.</strong></p>
+          <p>Om resultatet är <strong>positivt</strong> går företaget med <strong>vinst</strong>.</p>
+          <p>Om resultatet är <strong>negativt</strong> går företaget med <strong>förlust</strong>.</p>
+          <p>Resultatet räknas alltid för en viss period, ofta ett år, och syns i resultaträkningen.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">4</span><span class="qblock-title">Klassificera händelserna</span>
+        <p class="qblock-prompt">Skriv för varje situation om det är inbetalning, inkomst, intäkt, utbetalning, utgift och/eller kostnad. Flera kan stämma samtidigt.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Företaget säljer en vara på faktura för 8 000 kr i mars.</p>
+        <input type="text" class="short" placeholder="ditt svar" style="width: 280px;">
+        <p class="qblock-prompt"><strong>b)</strong> En kund betalar i april en faktura från mars.</p>
+        <input type="text" class="short" placeholder="ditt svar" style="width: 280px;">
+        <p class="qblock-prompt"><strong>c)</strong> Företaget tar ett banklån på 100 000 kr.</p>
+        <input type="text" class="short" placeholder="ditt svar" style="width: 280px;">
+        <p class="qblock-prompt"><strong>d)</strong> Företaget köper varor kontant för 4 000 kr.</p>
+        <input type="text" class="short" placeholder="ditt svar" style="width: 280px;">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1d')">Visa facit</button>
+        <div class="facit-content" id="f1d">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> Inkomst (vid försäljningen) och intäkt (i mars). Inte inbetalning ännu, eftersom kunden inte betalat.</p>
+          <p><strong>b)</strong> Inbetalning. Inkomsten registrerades redan i mars, så det är bara pengarna som rör sig nu.</p>
+          <p><strong>c)</strong> Inbetalning. Inte inkomst eller intäkt, eftersom företaget inte sålt något, utan lånat pengar.</p>
+          <p><strong>d)</strong> Utbetalning, utgift och kostnad. Allt sker samtidigt vid kontant inköp.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">5</span><span class="qblock-title">Räkneuppgift: vinst eller förlust?</span>
+        <p class="qblock-prompt">Ett företag har under året haft <strong>intäkter på 480 000 kr</strong> och <strong>kostnader på 525 000 kr</strong>. Vad blir resultatet, och är det vinst eller förlust?</p>
+        <input type="text" class="short" placeholder="resultat (kr)">
+        <input type="text" class="short" placeholder="vinst eller förlust" style="width: 200px;">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1e')">Visa facit</button>
+        <div class="facit-content" id="f1e">
+          <div class="facit-label">FACIT</div>
+          <p>480 000 minus 525 000 är <strong>−45 000 kr</strong>. Resultatet är negativt, alltså <strong>förlust</strong> på 45 000 kr.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">6</span><span class="qblock-title">Räkneuppgift: större företag</span>
+        <p class="qblock-prompt">Ett företag har följande poster för året. Räkna ut årets resultat.</p>
+        <p class="qblock-prompt">Försäljning: 1 250 000 kr. Inköp varor: 540 000 kr. Lokalhyra: 96 000 kr. Löner: 380 000 kr. Försäkringar: 22 000 kr. Räntekostnader: 18 000 kr.</p>
+        <input type="text" class="short" placeholder="summa kostnader">
+        <input type="text" class="short" placeholder="resultat (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1f')">Visa facit</button>
+        <div class="facit-content" id="f1f">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Summa kostnader:</strong> 540 000 + 96 000 + 380 000 + 22 000 + 18 000 = <strong>1 056 000 kr</strong>.</p>
+          <p><strong>Resultat:</strong> 1 250 000 − 1 056 000 = <strong>194 000 kr</strong>. Företaget går med vinst.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">7</span><span class="qblock-title">Baklänges</span>
+        <p class="qblock-prompt">Ett företag gick med <strong>120 000 kr i vinst</strong> förra året och hade <strong>kostnader på 850 000 kr</strong>. Hur stora var intäkterna?</p>
+        <input type="text" class="short" placeholder="intäkter (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f1g')">Visa facit</button>
+        <div class="facit-content" id="f1g">
+          <div class="facit-label">FACIT</div>
+          <p>Intäkter = Kostnader + Resultat = 850 000 + 120 000 = <strong>970 000 kr</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ DEL 2 ============ -->
+  <section class="section">
+    <header class="section-head">
+      <span class="num">2</span>
+      <h2>Marknadsföring</h2>
+    </header>
+    <div class="section-body">
+
+      <p style="font-family: 'Fraunces', serif; font-size: 14.5px; color: #4a4a5e; margin-top: 0;">4P är de fyra konkurrensmedel som ett företag arbetar med när de ska sälja något.</p>
+
+      <div class="four-p">
+        <div class="p-card">
+          <div class="p-letter">P</div>
+          <div class="p-en">Product</div>
+          <div class="p-sv">Produkt</div>
+        </div>
+        <div class="p-card">
+          <div class="p-letter">P</div>
+          <div class="p-en">Price</div>
+          <div class="p-sv">Pris</div>
+        </div>
+        <div class="p-card">
+          <div class="p-letter">P</div>
+          <div class="p-en">Place</div>
+          <div class="p-sv">Plats</div>
+        </div>
+        <div class="p-card">
+          <div class="p-letter">P</div>
+          <div class="p-en">Promotion</div>
+          <div class="p-sv">Promotion</div>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">1</span><span class="qblock-title">Vad betyder de fyra P:na?</span>
+        <p class="qblock-prompt">Skriv vad varje P står för och ge ett exempel på beslut företaget kan ta i varje del.</p>
+        <textarea placeholder="Product:&#10;Price:&#10;Place:&#10;Promotion:" style="min-height: 130px;"></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f2a')">Visa facit</button>
+        <div class="facit-content" id="f2a">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Product (produkt):</strong> vad företaget säljer. Beslut: design, kvalitet, sortiment, förpackning, garantier. Exempel: ska tröjan finnas i tre eller åtta färger?</p>
+          <p><strong>Price (pris):</strong> vad varan kostar. Beslut: prisnivå, rabatter, betalningsvillkor, kampanjpris. Exempel: ska vi hålla kvar priset eller köra rea inför säsongen?</p>
+          <p><strong>Place (plats):</strong> var och hur varan säljs. Beslut: butik, e-handel, distribution, geografisk spridning. Exempel: ska vi sälja i butik, online eller båda?</p>
+          <p><strong>Promotion:</strong> hur företaget kommunicerar med kunderna. Beslut: reklam, sociala medier, sponsring, säljträning. Exempel: ska vi annonsera på Instagram eller på bussar?</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">2</span><span class="qblock-title">Marknadsföring i ditt huvud</span>
+        <p class="qblock-prompt">Vad är skillnaden mellan marknadsföring och försäljning? Hur hänger de ihop?</p>
+        <textarea placeholder="Skriv ditt resonemang."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f2b')">Visa facit</button>
+        <div class="facit-content" id="f2b">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Marknadsföring</strong> är allt företaget gör för att <em>locka kunder</em>. Det handlar om att förstå vad kunderna vill ha och få dem att tycka om varumärket. Det är ofta långsiktigt arbete.</p>
+          <p><strong>Försäljning</strong> är själva mötet med kunden i kassan eller säljsamtalet, alltså att <em>genomföra affären</em>. Här ska kunden göra slag i saken.</p>
+          <p>De hänger ihop: marknadsföringen får kunden in i butiken, försäljningen ser till att kunden faktiskt köper. Bra marknadsföring gör säljarens jobb lättare.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">3</span><span class="qblock-title">Identifiera P:t</span>
+        <p class="qblock-prompt">För varje åtgärd nedan, skriv vilket P (Product, Price, Place eller Promotion) det handlar om.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Butiken kör 30 procent rea inför julhandeln.</p>
+        <input type="text" class="short" placeholder="P">
+        <p class="qblock-prompt"><strong>b)</strong> Caféet öppnar en ny filial i centrum.</p>
+        <input type="text" class="short" placeholder="P">
+        <p class="qblock-prompt"><strong>c)</strong> Företaget gör en ny logga och nya förpackningar.</p>
+        <input type="text" class="short" placeholder="P">
+        <p class="qblock-prompt"><strong>d)</strong> Klädmärket samarbetar med en känd influencer på TikTok.</p>
+        <input type="text" class="short" placeholder="P">
+        <p class="qblock-prompt"><strong>e)</strong> Företaget tar in ett vegetariskt alternativ i menyn.</p>
+        <input type="text" class="short" placeholder="P">
+        <p class="qblock-prompt"><strong>f)</strong> Bokhandeln startar en webbshop.</p>
+        <input type="text" class="short" placeholder="P">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f2c')">Visa facit</button>
+        <div class="facit-content" id="f2c">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> Price (pris).</p>
+          <p><strong>b)</strong> Place (plats).</p>
+          <p><strong>c)</strong> Product (produkt). Logga och förpackning är en del av produktupplevelsen.</p>
+          <p><strong>d)</strong> Promotion.</p>
+          <p><strong>e)</strong> Product (produkt). Sortimentet förändras.</p>
+          <p><strong>f)</strong> Place (plats). Nytt sätt att möta kunden på.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">4</span><span class="qblock-title">Tillämpning: din egen butik</span>
+        <p class="qblock-prompt">Tänk dig en liten klädbutik som vill öka försäljningen. Ge ett konkret förslag inom <strong>varje</strong> P för butiken.</p>
+        <textarea placeholder="Product:&#10;Price:&#10;Place:&#10;Promotion:" style="min-height: 130px;"></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f2d')">Visa förslag</button>
+        <div class="facit-content" id="f2d">
+          <div class="facit-label">EXEMPEL PÅ SVAR</div>
+          <p><strong>Product:</strong> ta in ett nytt sortiment av second hand-kläder för att locka miljömedvetna kunder.</p>
+          <p><strong>Price:</strong> erbjuda 20 procent på fjolårskollektionen för att rensa lagret.</p>
+          <p><strong>Place:</strong> öppna en webbshop för att nå kunder utanför stan.</p>
+          <p><strong>Promotion:</strong> köra ett samarbete med en lokal influencer på Instagram.</p>
+          <p><em>(Det finns många rätta svar. Det viktiga är att förslagen är inom rätt P.)</em></p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">5</span><span class="qblock-title">Målgrupp</span>
+        <p class="qblock-prompt">Vad menas med en målgrupp? Varför är det viktigt för företaget att veta vem målgruppen är?</p>
+        <textarea placeholder="Skriv allt du kan."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f2e')">Visa facit</button>
+        <div class="facit-content" id="f2e">
+          <div class="facit-label">FACIT</div>
+          <p>En <strong>målgrupp</strong> är den grupp av människor som företaget vill nå med sin produkt och marknadsföring. Det kan vara baserat på ålder, kön, intressen, livsstil, var de bor eller hur mycket pengar de har.</p>
+          <p>Det är viktigt för att företaget ska kunna anpassa sin produkt, sitt pris, sin plats och sin promotion. Annonser för en lyxklocka i ett barntidning är slöseri med pengar; samma annons i en affärstidning kan funka perfekt. Vet man inte vem man säljer till blir alla beslut gissningar.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ DEL 3 ============ -->
+  <section class="section">
+    <header class="section-head">
+      <span class="num">3</span>
+      <h2>Nollpunkten</h2>
+    </header>
+    <div class="section-body">
+
+      <div class="formula-card">
+        <div class="label">FORMLER</div>
+        <div class="formula"><strong>Täckningsbidrag (TB)</strong>     =  pris per styck − rörlig kostnad per styck</div>
+        <div class="formula"><strong>Nollpunkt (st)</strong>           =  fasta kostnader ÷ TB per styck</div>
+        <div class="formula"><strong>Nollpunktsomsättning (kr)</strong>=  nollpunkt × pris per styck</div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">1</span><span class="qblock-title">Vad är nollpunkten?</span>
+        <p class="qblock-prompt">Förklara med egna ord vad nollpunkten är och varför den är viktig för ett företag.</p>
+        <textarea placeholder="Skriv allt du kan."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f3a')">Visa facit</button>
+        <div class="facit-content" id="f3a">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Nollpunkten</strong> är den försäljning som krävs för att företaget varken ska gå med vinst eller förlust. Vid nollpunkten är intäkter lika med totala kostnader, resultatet är noll.</p>
+          <p>Om företaget säljer <em>mer</em> än nollpunkten går det med vinst. Om det säljer <em>mindre</em> går det med förlust.</p>
+          <p>Nollpunkten är viktig för att man ska veta hur mycket man minst måste sälja för att täcka sina kostnader. Det är en viktig planeringssiffra.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">2</span><span class="qblock-title">Fasta kontra rörliga kostnader</span>
+        <p class="qblock-prompt">Vad är skillnaden? Ge minst två exempel på vardera.</p>
+        <textarea placeholder="Fasta kostnader:&#10;Rörliga kostnader:"></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f3b')">Visa facit</button>
+        <div class="facit-content" id="f3b">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Fasta kostnader</strong> är kostnader som företaget har <em>oavsett</em> hur mycket de säljer. Exempel: hyra, försäkringar, fast lön till personal, internet, bokföringshjälp.</p>
+          <p><strong>Rörliga kostnader</strong> är kostnader som <em>förändras</em> med försäljningen. Säljer du fler varor får du fler rörliga kostnader. Exempel: inköp av varor, råvaror, provisioner till säljare, frakt per leverans.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">3</span><span class="qblock-title">Räkneuppgift: nollpunkten</span>
+        <p class="qblock-prompt">Ett företag säljer en produkt för <strong>200 kr per styck</strong>. Den rörliga kostnaden per styck är <strong>120 kr</strong>. De fasta kostnaderna är <strong>80 000 kr</strong> per år.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Vad är täckningsbidraget per styck?</p>
+        <input type="text" class="short" placeholder="TB per st (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> Vad är nollpunkten i antal sålda produkter?</p>
+        <input type="text" class="short" placeholder="nollpunkt (st)">
+        <p class="qblock-prompt"><strong>c)</strong> Vad är nollpunktsomsättningen i kronor?</p>
+        <input type="text" class="short" placeholder="omsättning (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f3c')">Visa facit</button>
+        <div class="facit-content" id="f3c">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> 200 minus 120 är <strong>80 kr i TB</strong> per styck.</p>
+          <p><strong>b)</strong> 80 000 delat med 80 är <strong>1 000 styck</strong>. Företaget måste sälja 1 000 produkter för att gå plus minus noll.</p>
+          <p><strong>c)</strong> 1 000 styck × 200 kr = <strong>200 000 kr</strong> i nollpunktsomsättning.</p>
+        </div>
+      </div>
+
+      <!-- RESULTATDIAGRAM -->
+      <div class="qblock">
+        <span class="qblock-num">4</span><span class="qblock-title">Resultatdiagrammet</span>
+        <p class="qblock-prompt">Studera resultatdiagrammet nedan. Det visar samma företag som i uppgift 3.</p>
+
+        <div class="result-diagram">
+          <h4>Resultatdiagram</h4>
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <!-- Bakgrund -->
+            <rect x="60" y="20" width="500" height="320" fill="#fffdf6" stroke="#d9d2c2" stroke-width="1"/>
+
+            <!-- Rutnät -->
+            <line x1="60" y1="84" x2="560" y2="84" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="60" y1="148" x2="560" y2="148" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="60" y1="212" x2="560" y2="212" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="60" y1="276" x2="560" y2="276" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="160" y1="20" x2="160" y2="340" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="260" y1="20" x2="260" y2="340" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="360" y1="20" x2="360" y2="340" stroke="#eae4d6" stroke-width="1"/>
+            <line x1="460" y1="20" x2="460" y2="340" stroke="#eae4d6" stroke-width="1"/>
+
+            <!-- Axlar -->
+            <line x1="60" y1="20" x2="60" y2="340" stroke="#1a1a2e" stroke-width="2"/>
+            <line x1="60" y1="340" x2="560" y2="340" stroke="#1a1a2e" stroke-width="2"/>
+
+            <!-- Y-axel labels (kr) -->
+            <text x="55" y="344" font-family="Inter" font-size="11" text-anchor="end" fill="#1a1a2e">0</text>
+            <text x="55" y="280" font-family="Inter" font-size="11" text-anchor="end" fill="#1a1a2e">100&#8239;000</text>
+            <text x="55" y="216" font-family="Inter" font-size="11" text-anchor="end" fill="#1a1a2e">200&#8239;000</text>
+            <text x="55" y="152" font-family="Inter" font-size="11" text-anchor="end" fill="#1a1a2e">300&#8239;000</text>
+            <text x="55" y="88" font-family="Inter" font-size="11" text-anchor="end" fill="#1a1a2e">400&#8239;000</text>
+            <text x="20" y="180" font-family="Fraunces" font-size="12" font-style="italic" fill="#5a5a6e" transform="rotate(-90 20 180)">kr</text>
+
+            <!-- X-axel labels (styck) -->
+            <text x="60" y="358" font-family="Inter" font-size="11" text-anchor="middle" fill="#1a1a2e">0</text>
+            <text x="160" y="358" font-family="Inter" font-size="11" text-anchor="middle" fill="#1a1a2e">500</text>
+            <text x="260" y="358" font-family="Inter" font-size="11" text-anchor="middle" fill="#1a1a2e">1&#8239;000</text>
+            <text x="360" y="358" font-family="Inter" font-size="11" text-anchor="middle" fill="#1a1a2e">1&#8239;500</text>
+            <text x="460" y="358" font-family="Inter" font-size="11" text-anchor="middle" fill="#1a1a2e">2&#8239;000</text>
+            <text x="560" y="358" font-family="Inter" font-size="11" text-anchor="middle" fill="#1a1a2e">2&#8239;500</text>
+            <text x="310" y="385" font-family="Fraunces" font-size="12" font-style="italic" fill="#5a5a6e" text-anchor="middle">antal sålda styck</text>
+
+            <!-- Fasta kostnader (vågrät linje vid 80 000) -->
+            <!-- 80 000 / 500 000 = 0.16, y = 340 - 0.16*320 = 288.8 -->
+            <line x1="60" y1="288.8" x2="560" y2="288.8" stroke="#6b4a7c" stroke-width="2.5" stroke-dasharray="6,4"/>
+
+            <!-- Totala kostnader (FK + RK*styck): från (0, 80000) till (2500, 80000+120*2500=380000) -->
+            <!-- (0, 80000) → (60, 288.8); (2500, 380000) → (560, 340-380000/500000*320=340-243.2=96.8) -->
+            <line x1="60" y1="288.8" x2="560" y2="96.8" stroke="#c8553d" stroke-width="2.5"/>
+
+            <!-- Intäkter (200*styck): från (0,0) till (2500, 500000) -->
+            <!-- (0, 0) → (60, 340); (2500, 500000) → (560, 340-320=20) -->
+            <line x1="60" y1="340" x2="560" y2="20" stroke="#4a7c59" stroke-width="2.5"/>
+
+            <!-- Nollpunkten markerad: 1000 st → x = 60 + (1000/2500)*500 = 260; intäkt 200000 → y = 340 - (200000/500000)*320 = 340-128=212 -->
+            <circle cx="260" cy="212" r="6" fill="#1a1a2e" stroke="#fdfaf4" stroke-width="2"/>
+            <line x1="260" y1="212" x2="260" y2="340" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="60" y1="212" x2="260" y2="212" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="3,3"/>
+
+            <!-- Etiketter -->
+            <text x="540" y="38" font-family="Fraunces" font-size="12" font-weight="700" fill="#4a7c59" text-anchor="end">Intäkter</text>
+            <text x="540" y="92" font-family="Fraunces" font-size="12" font-weight="700" fill="#c8553d" text-anchor="end">Totala kostnader</text>
+            <text x="540" y="284" font-family="Fraunces" font-size="12" font-weight="700" fill="#6b4a7c" text-anchor="end">Fasta kostnader</text>
+            <text x="270" y="206" font-family="Fraunces" font-size="12" font-style="italic" font-weight="700" fill="#1a1a2e">Nollpunkt</text>
+          </svg>
+          <div class="legend">
+            <span><span class="swatch" style="background: #4a7c59;"></span>Intäkter</span>
+            <span><span class="swatch" style="background: #c8553d;"></span>Totala kostnader</span>
+            <span><span class="swatch" style="background: #6b4a7c; border-top: 2px dashed #6b4a7c; height: 0;"></span>Fasta kostnader</span>
+          </div>
+        </div>
+
+        <p class="qblock-prompt"><strong>a)</strong> Vid hur många sålda styck ligger nollpunkten enligt diagrammet?</p>
+        <input type="text" class="short" placeholder="antal styck">
+        <p class="qblock-prompt"><strong>b)</strong> Vid 1 500 sålda styck. Är företaget i vinst eller förlust? Hur stor blir den (ungefär)?</p>
+        <input type="text" class="short" placeholder="vinst eller förlust" style="width: 200px;">
+        <input type="text" class="short" placeholder="ungefärligt belopp">
+        <p class="qblock-prompt"><strong>c)</strong> Vid 600 sålda styck. Är företaget i vinst eller förlust? Hur stor blir den (ungefär)?</p>
+        <input type="text" class="short" placeholder="vinst eller förlust" style="width: 200px;">
+        <input type="text" class="short" placeholder="ungefärligt belopp">
+        <p class="qblock-prompt"><strong>d)</strong> Vad händer i diagrammet om de fasta kostnaderna ökar från 80 000 till 120 000 kr? Vart flyttas linjerna och nollpunkten?</p>
+        <textarea placeholder="Skriv ditt resonemang."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f3d')">Visa facit</button>
+        <div class="facit-content" id="f3d">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> Nollpunkten ligger vid <strong>1 000 styck</strong> (där den gröna intäktslinjen korsar den röda kostnadslinjen).</p>
+          <p><strong>b)</strong> Vid 1 500 styck är företaget i <strong>vinst</strong>. Intäkterna är 1 500 × 200 = 300 000 kr. Totala kostnader är 80 000 + (1 500 × 120) = 260 000 kr. <strong>Vinst: 40 000 kr.</strong> I diagrammet ser man det som avståndet mellan grön och röd linje vid 1 500 styck.</p>
+          <p><strong>c)</strong> Vid 600 styck är företaget i <strong>förlust</strong>. Intäkterna är 600 × 200 = 120 000 kr. Totala kostnader är 80 000 + (600 × 120) = 152 000 kr. <strong>Förlust: 32 000 kr.</strong></p>
+          <p><strong>d)</strong> Den lila linjen för fasta kostnader flyttas <em>uppåt</em> till 120 000 kr. Den röda linjen för totala kostnader flyttas också uppåt (parallellt). Den gröna intäktslinjen är oförändrad. <strong>Nollpunkten flyttas åt höger</strong>, alltså företaget måste sälja fler styck för att gå plus minus noll. Ny nollpunkt: 120 000 ÷ 80 = 1 500 styck.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">5</span><span class="qblock-title">Räkneuppgift: ny produkt</span>
+        <p class="qblock-prompt">Ett företag funderar på att starta en ny produkt. Pris per styck: <strong>450 kr</strong>. Rörlig kostnad per styck: <strong>250 kr</strong>. Fasta kostnader: <strong>180 000 kr</strong>.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Vad är täckningsbidraget per styck?</p>
+        <input type="text" class="short" placeholder="TB (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> Vad är nollpunkten i antal styck?</p>
+        <input type="text" class="short" placeholder="nollpunkt (st)">
+        <p class="qblock-prompt"><strong>c)</strong> Hur mycket vinst gör de om de säljer 1 200 styck?</p>
+        <input type="text" class="short" placeholder="vinst (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f3e')">Visa facit</button>
+        <div class="facit-content" id="f3e">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> 450 − 250 = <strong>200 kr i TB</strong> per styck.</p>
+          <p><strong>b)</strong> 180 000 ÷ 200 = <strong>900 styck</strong>.</p>
+          <p><strong>c)</strong> Vid 1 200 styck är de 300 styck över nollpunkten. Varje styck över nollpunkten ger TB i vinst, alltså 300 × 200 = <strong>60 000 kr i vinst</strong>.</p>
+          <p><em>Kontroll:</em> Intäkter 1 200 × 450 = 540 000. Kostnader 180 000 + 1 200 × 250 = 480 000. Resultat: 540 000 − 480 000 = 60 000 kr. Stämmer.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">6</span><span class="qblock-title">Hur många måste vi sälja?</span>
+        <p class="qblock-prompt">Ett kafé har fasta kostnader på <strong>40 000 kr i månaden</strong>. En kaffe säljs för <strong>40 kr</strong> och har en rörlig kostnad på <strong>15 kr</strong>. Hur många koppar måste säljas per månad för att inte gå med förlust?</p>
+        <input type="text" class="short" placeholder="antal koppar">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f3f')">Visa facit</button>
+        <div class="facit-content" id="f3f">
+          <div class="facit-label">FACIT</div>
+          <p>TB per kopp = 40 − 15 = 25 kr. Nollpunkt = 40 000 ÷ 25 = <strong>1 600 koppar</strong> per månad.</p>
+          <p>Det är ungefär 53 koppar om dagen om de har öppet alla månadens dagar.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ DEL 4 ============ -->
+  <section class="section">
+    <header class="section-head">
+      <span class="num">4</span>
+      <h2>Pris &amp; moms</h2>
+    </header>
+    <div class="section-body">
+
+      <div class="formula-card">
+        <div class="label">MOMSSATSER &amp; FORMLER</div>
+        <div class="formula"><strong>25 %</strong>  de flesta varor och tjänster</div>
+        <div class="formula"><strong>12 %</strong>  hotell, restaurang, catering</div>
+        <div class="formula"><strong>6 %</strong>   livsmedel (mat i butik och hämtmat), böcker, biljetter</div>
+        <div class="formula" style="margin-top: 12px;">Lägg på moms:  <strong>belopp × 1,25</strong>  (eller 1,12 / 1,06)</div>
+        <div class="formula">Dra av moms:   <strong>belopp ÷ 1,25</strong>  (eller 1,12 / 1,06)</div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">1</span><span class="qblock-title">Vad är moms?</span>
+        <p class="qblock-prompt">Förklara med egna ord vad moms är och vart pengarna tar vägen.</p>
+        <textarea placeholder="Skriv allt du kan."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4a')">Visa facit</button>
+        <div class="facit-content" id="f4a">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Moms (mervärdesskatt)</strong> är en skatt som läggs på nästan allt som säljs i Sverige. Det är kunden som betalar momsen, men det är företaget som samlar in den och skickar vidare till staten (Skatteverket).</p>
+          <p>Momsen är aldrig företagets pengar; den passerar bara genom kassan på väg till staten.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">2</span><span class="qblock-title">Räkneuppgift: lägga på moms</span>
+        <p class="qblock-prompt">En tröja kostar <strong>480 kr exkl moms</strong>. Vad blir priset till kunden? (25 % moms)</p>
+        <input type="text" class="short" placeholder="pris inkl (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4b')">Visa facit</button>
+        <div class="facit-content" id="f4b">
+          <div class="facit-label">FACIT</div>
+          <p>480 × 1,25 = <strong>600 kr</strong>. Av de 600 kr är 120 kr moms.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">3</span><span class="qblock-title">Räkneuppgift: dra av moms</span>
+        <p class="qblock-prompt">En kund betalar <strong>1 500 kr inklusive 25 % moms</strong>. Hur mycket är priset exklusive moms, och hur mycket är själva momsen?</p>
+        <input type="text" class="short" placeholder="exkl moms (kr)">
+        <input type="text" class="short" placeholder="moms (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4c')">Visa facit</button>
+        <div class="facit-content" id="f4c">
+          <div class="facit-label">FACIT</div>
+          <p>1 500 ÷ 1,25 = <strong>1 200 kr</strong> exkl moms.</p>
+          <p>1 500 minus 1 200 = <strong>300 kr i moms</strong>.</p>
+          <p><em>Vanlig fälla:</em> Räkna inte 1 500 × 0,25 = 375 kr. Det är fel, eftersom momsen är 25 % av priset <em>exklusive</em> moms, inte av totalen.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">4</span><span class="qblock-title">Räkneuppgift: olika momssatser</span>
+        <p class="qblock-prompt">En kund handlar tre saker. Räkna ut vad varje vara kostar inklusive moms.</p>
+        <p class="qblock-prompt"><strong>a)</strong> En jacka för 800 kr exkl moms (25 %)</p>
+        <input type="text" class="short" placeholder="inkl moms (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> En matkasse för 250 kr exkl moms (6 %)</p>
+        <input type="text" class="short" placeholder="inkl moms (kr)">
+        <p class="qblock-prompt"><strong>c)</strong> En lunch på restaurang för 150 kr exkl moms (12 %)</p>
+        <input type="text" class="short" placeholder="inkl moms (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4d')">Visa facit</button>
+        <div class="facit-content" id="f4d">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> 800 × 1,25 = <strong>1 000 kr</strong>. Moms 200 kr.</p>
+          <p><strong>b)</strong> 250 × 1,06 = <strong>265 kr</strong>. Moms 15 kr.</p>
+          <p><strong>c)</strong> 150 × 1,12 = <strong>168 kr</strong>. Moms 18 kr.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">5</span><span class="qblock-title">Räkneuppgift: dra av moms (alla tre satser)</span>
+        <p class="qblock-prompt">Räkna ut priset exklusive moms i varje fall.</p>
+        <p class="qblock-prompt"><strong>a)</strong> En kund betalar 875 kr inkl 25 % moms.</p>
+        <input type="text" class="short" placeholder="exkl moms (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> En lunchräkning på 224 kr inkl 12 % moms.</p>
+        <input type="text" class="short" placeholder="exkl moms (kr)">
+        <p class="qblock-prompt"><strong>c)</strong> En matkasse på 530 kr inkl 6 % moms.</p>
+        <input type="text" class="short" placeholder="exkl moms (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4e')">Visa facit</button>
+        <div class="facit-content" id="f4e">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> 875 ÷ 1,25 = <strong>700 kr</strong>. Moms 175 kr.</p>
+          <p><strong>b)</strong> 224 ÷ 1,12 = <strong>200 kr</strong>. Moms 24 kr.</p>
+          <p><strong>c)</strong> 530 ÷ 1,06 = <strong>500 kr</strong>. Moms 30 kr.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">6</span><span class="qblock-title">Caféet: ta med eller äta på plats?</span>
+        <p class="qblock-prompt">En smörgås kostar <strong>60 kr exkl moms</strong>. Räkna ut priset till kunden i båda fallen.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Kunden tar med sig smörgåsen (livsmedel, 6 %).</p>
+        <input type="text" class="short" placeholder="pris inkl (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> Kunden äter smörgåsen på caféet (restaurang, 12 %).</p>
+        <input type="text" class="short" placeholder="pris inkl (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4f')">Visa facit</button>
+        <div class="facit-content" id="f4f">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> 60 × 1,06 = <strong>63,60 kr</strong>.</p>
+          <p><strong>b)</strong> 60 × 1,12 = <strong>67,20 kr</strong>.</p>
+          <p>Samma smörgås, olika moms beroende på var den äts. Skillnaden är 3,60 kr.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">7</span><span class="qblock-title">Hur mycket är moms?</span>
+        <p class="qblock-prompt">En kund handlar för totalt <strong>2 500 kr inkl 25 % moms</strong>. Hur mycket av detta är moms?</p>
+        <input type="text" class="short" placeholder="moms (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f4g')">Visa facit</button>
+        <div class="facit-content" id="f4g">
+          <div class="facit-label">FACIT</div>
+          <p>2 500 ÷ 1,25 = 2 000 kr exkl moms. 2 500 − 2 000 = <strong>500 kr i moms</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ DEL 5 ============ -->
+  <section class="section">
+    <header class="section-head">
+      <span class="num">5</span>
+      <h2>Pålägg &amp; marginal</h2>
+    </header>
+    <div class="section-body">
+
+      <div class="formula-card">
+        <div class="label">FORMLER</div>
+        <div class="formula"><strong>Pålägg i kr</strong>     =  försäljningspris − inköpspris</div>
+        <div class="formula"><strong>Pålägg i %</strong>      =  (pålägg ÷ inköpspris) × 100</div>
+        <div class="formula"><strong>Marginal i kr</strong>   =  försäljningspris − inköpspris  (samma siffra)</div>
+        <div class="formula"><strong>Marginal i %</strong>    =  (marginal ÷ försäljningspris) × 100</div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">1</span><span class="qblock-title">Vad är skillnaden?</span>
+        <p class="qblock-prompt">Förklara skillnaden mellan pålägg och marginal i procent. Räknas de på samma sak?</p>
+        <textarea placeholder="Skriv allt du kan."></textarea>
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5a')">Visa facit</button>
+        <div class="facit-content" id="f5a">
+          <div class="facit-label">FACIT</div>
+          <p><strong>Pålägg i procent</strong> räknas på <strong>inköpspriset</strong>. Det visar hur många procent man har lagt på inköpspriset för att få fram försäljningspriset.</p>
+          <p><strong>Marginal i procent</strong> räknas på <strong>försäljningspriset</strong>. Det visar hur stor del av försäljningspriset som är vinst (innan andra kostnader).</p>
+          <p><strong>Samma kronbelopp, olika nämnare.</strong> Eftersom inköpspriset är lägre än försäljningspriset blir <em>pålägget i procent alltid större än marginalen i procent</em>.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">2</span><span class="qblock-title">Räkneuppgift: tröjan</span>
+        <p class="qblock-prompt">En butik köper in en tröja för <strong>200 kr</strong> och säljer den för <strong>500 kr</strong> (alla priser exkl moms).</p>
+        <p class="qblock-prompt"><strong>a)</strong> Vad är pålägget i kronor?</p>
+        <input type="text" class="short" placeholder="pålägg (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> Vad är pålägget i procent?</p>
+        <input type="text" class="short" placeholder="pålägg %">
+        <p class="qblock-prompt"><strong>c)</strong> Vad är marginalen i procent?</p>
+        <input type="text" class="short" placeholder="marginal %">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5b')">Visa facit</button>
+        <div class="facit-content" id="f5b">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> 500 minus 200 = <strong>300 kr i pålägg</strong>.</p>
+          <p><strong>b)</strong> (300 ÷ 200) × 100 = <strong>150 % pålägg</strong>.</p>
+          <p><strong>c)</strong> (300 ÷ 500) × 100 = <strong>60 % marginal</strong>.</p>
+          <p>Lägg märke till att pålägget (150 %) är större än marginalen (60 %), trots att kronbeloppet är samma. Det beror på att pålägget räknas på inköpspriset (mindre nämnare) och marginalen på försäljningspriset (större nämnare).</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">3</span><span class="qblock-title">Räkneuppgift: skorna</span>
+        <p class="qblock-prompt">Ett par skor köps in för <strong>600 kr</strong> och säljs för <strong>1 500 kr</strong>.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Pålägg i procent?</p>
+        <input type="text" class="short" placeholder="pålägg %">
+        <p class="qblock-prompt"><strong>b)</strong> Marginal i procent?</p>
+        <input type="text" class="short" placeholder="marginal %">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5c')">Visa facit</button>
+        <div class="facit-content" id="f5c">
+          <div class="facit-label">FACIT</div>
+          <p>Pålägg i kr: 1 500 − 600 = 900 kr.</p>
+          <p><strong>a)</strong> (900 ÷ 600) × 100 = <strong>150 % pålägg</strong>.</p>
+          <p><strong>b)</strong> (900 ÷ 1 500) × 100 = <strong>60 % marginal</strong>.</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">4</span><span class="qblock-title">Tillämpning: räkna fram försäljningspris</span>
+        <p class="qblock-prompt">En klocka köps in för <strong>1 200 kr</strong>. Butiken vill ha <strong>40 % marginal</strong>. Vad blir försäljningspriset (exkl moms)?</p>
+        <input type="text" class="short" placeholder="försäljn.pris (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5d')">Visa facit</button>
+        <div class="facit-content" id="f5d">
+          <div class="facit-label">FACIT</div>
+          <p>Om marginalen är 40 % av försäljningspriset, så är inköpspriset 60 % av försäljningspriset.</p>
+          <p>Försäljningspris × 0,60 = 1 200 kr.</p>
+          <p>Försäljningspris = 1 200 ÷ 0,60 = <strong>2 000 kr</strong>.</p>
+          <p>Kontroll: marginal = 2 000 minus 1 200 = 800 kr. 800 ÷ 2 000 = 0,40 = 40 %. Stämmer!</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">5</span><span class="qblock-title">Tillämpning: pålägg istället</span>
+        <p class="qblock-prompt">En väska köps in för <strong>400 kr</strong>. Butiken vill ha <strong>120 % pålägg</strong>. Vad blir försäljningspriset (exkl moms)?</p>
+        <input type="text" class="short" placeholder="försäljn.pris (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5e')">Visa facit</button>
+        <div class="facit-content" id="f5e">
+          <div class="facit-label">FACIT</div>
+          <p>Pålägg i kr: 400 × 1,20 = 480 kr.</p>
+          <p>Försäljningspris: 400 + 480 = <strong>880 kr</strong>.</p>
+          <p>Eller direkt: 400 × 2,20 = 880 kr (eftersom 100 % inköp + 120 % pålägg = 220 % av inköpspriset).</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">6</span><span class="qblock-title">Räkna fram inköpspriset</span>
+        <p class="qblock-prompt">En tröja säljs för <strong>900 kr exkl moms</strong>. Butiken har <strong>50 % marginal</strong>. Vad köptes tröjan in för?</p>
+        <input type="text" class="short" placeholder="inköpspris (kr)">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5f')">Visa facit</button>
+        <div class="facit-content" id="f5f">
+          <div class="facit-label">FACIT</div>
+          <p>Marginal i kr: 900 × 0,50 = 450 kr.</p>
+          <p>Inköpspris: 900 − 450 = <strong>450 kr</strong>.</p>
+          <p>Eller direkt: 900 × 0,50 = 450 kr (eftersom inköpspriset är 50 % av försäljningspriset när marginalen är 50 %).</p>
+        </div>
+      </div>
+
+      <div class="qblock">
+        <span class="qblock-num">7</span><span class="qblock-title">Hela kedjan: från inköp till kundpris</span>
+        <p class="qblock-prompt">En butik köper in en lampa för <strong>250 kr exkl moms</strong>. De vill ha <strong>80 % pålägg</strong>. Lampan säljs i Sverige med <strong>25 % moms</strong>.</p>
+        <p class="qblock-prompt"><strong>a)</strong> Vad är försäljningspriset exkl moms?</p>
+        <input type="text" class="short" placeholder="exkl moms (kr)">
+        <p class="qblock-prompt"><strong>b)</strong> Vad är försäljningspriset inkl moms (det kunden betalar)?</p>
+        <input type="text" class="short" placeholder="inkl moms (kr)">
+        <p class="qblock-prompt"><strong>c)</strong> Hur stor är butikens marginal i procent?</p>
+        <input type="text" class="short" placeholder="marginal %">
+        <button class="facit-btn" onclick="toggleFacit(this, 'f5g')">Visa facit</button>
+        <div class="facit-content" id="f5g">
+          <div class="facit-label">FACIT</div>
+          <p><strong>a)</strong> Pålägg: 250 × 0,80 = 200 kr. Försäljningspris exkl moms: 250 + 200 = <strong>450 kr</strong>.</p>
+          <p><strong>b)</strong> 450 × 1,25 = <strong>562,50 kr</strong> som kunden betalar.</p>
+          <p><strong>c)</strong> Marginal i kr: 200 kr. Marginal i %: (200 ÷ 450) × 100 ≈ <strong>44,4 %</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SJÄLVTEST ============ -->
+  <section class="selftest">
+    <h2 style="font-family: 'Fraunces', serif; font-size: 22px; margin: 0 0 6px;">Snabbtest: vad fastnade?</h2>
+    <p style="font-family: 'Fraunces', serif; font-size: 14.5px; color: #4a4a5e; margin: 0 0 16px;">Sex korta frågor för att kolla att det viktigaste sitter. Försök svara utan att bläddra tillbaka.</p>
+
+    <div class="selftest-q">
+      <div class="qr-label">FRÅGA 1 AV 6</div>
+      <div class="qr-text">Företaget säljer en tjänst på faktura. När uppstår <strong>inkomsten</strong>?</div>
+      <div class="qr-options">
+        <button class="qr-btn" onclick="checkRecall(this, true, 't1')">När fakturan skickas</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't1')">När kunden betalar</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't1')">Vid årets slut</button>
+      </div>
+      <div class="qr-explanation" id="t1">
+        Inkomst uppstår när företaget säljer något, alltså när fakturan skickas. När kunden betalar är det en inbetalning.
+      </div>
+    </div>
+
+    <div class="selftest-q">
+      <div class="qr-label">FRÅGA 2 AV 6</div>
+      <div class="qr-text">Vad står Promotion för i 4P?</div>
+      <div class="qr-options">
+        <button class="qr-btn" onclick="checkRecall(this, false, 't2')">Plats</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't2')">Pris</button>
+        <button class="qr-btn" onclick="checkRecall(this, true, 't2')">Hur företaget kommunicerar med kunderna</button>
+      </div>
+      <div class="qr-explanation" id="t2">
+        Promotion handlar om hur företaget kommunicerar och påminner kunderna om sin produkt: reklam, sociala medier, sponsring och så vidare.
+      </div>
+    </div>
+
+    <div class="selftest-q">
+      <div class="qr-label">FRÅGA 3 AV 6</div>
+      <div class="qr-text">Vid <strong>nollpunkten</strong> är resultatet…</div>
+      <div class="qr-options">
+        <button class="qr-btn" onclick="checkRecall(this, false, 't3')">en liten vinst</button>
+        <button class="qr-btn" onclick="checkRecall(this, true, 't3')">noll (varken vinst eller förlust)</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't3')">en liten förlust</button>
+      </div>
+      <div class="qr-explanation" id="t3">
+        Vid nollpunkten är intäkterna lika med kostnaderna. Resultatet blir noll. Säljer man mer blir det vinst, säljer man mindre blir det förlust.
+      </div>
+    </div>
+
+    <div class="selftest-q">
+      <div class="qr-label">FRÅGA 4 AV 6</div>
+      <div class="qr-text">En vara kostar 100 kr exkl moms. Vad blir priset inkl 25 % moms?</div>
+      <div class="qr-options">
+        <button class="qr-btn" onclick="checkRecall(this, false, 't4')">120 kr</button>
+        <button class="qr-btn" onclick="checkRecall(this, true, 't4')">125 kr</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't4')">133 kr</button>
+      </div>
+      <div class="qr-explanation" id="t4">
+        100 × 1,25 = 125 kr. Av detta är 25 kr moms.
+      </div>
+    </div>
+
+    <div class="selftest-q">
+      <div class="qr-label">FRÅGA 5 AV 6</div>
+      <div class="qr-text">Vilken momssats gäller för <strong>en bok</strong> du köper i bokhandeln?</div>
+      <div class="qr-options">
+        <button class="qr-btn" onclick="checkRecall(this, false, 't5')">25 %</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't5')">12 %</button>
+        <button class="qr-btn" onclick="checkRecall(this, true, 't5')">6 %</button>
+      </div>
+      <div class="qr-explanation" id="t5">
+        Böcker, tidningar, biljetter till kultur och idrott samt livsmedel är 6 %.
+      </div>
+    </div>
+
+    <div class="selftest-q">
+      <div class="qr-label">FRÅGA 6 AV 6</div>
+      <div class="qr-text">En vara köps in för 100 kr och säljs för 250 kr. Vad är <strong>marginalen i procent</strong>?</div>
+      <div class="qr-options">
+        <button class="qr-btn" onclick="checkRecall(this, false, 't6')">150 %</button>
+        <button class="qr-btn" onclick="checkRecall(this, true, 't6')">60 %</button>
+        <button class="qr-btn" onclick="checkRecall(this, false, 't6')">40 %</button>
+      </div>
+      <div class="qr-explanation" id="t6">
+        Marginal i kr: 250 minus 100 = 150 kr. Marginal i procent: 150 ÷ 250 × 100 = 60 %. Pålägget i procent hade varit 150 % (150 ÷ 100 × 100), men det räknas på inköpspriset.
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="btn" onclick="window.print()">Skriv ut</button>
+    <button class="btn" onclick="hideAllFacit()">Dölj alla facit</button>
+    <button class="btn" onclick="resetAll()">Nollställ</button>
+  </div>
+
+</div>
+
+<script>
+  function toggleFacit(btn, id) {
+    const facit = document.getElementById(id);
+    const visible = facit.classList.toggle('visible');
+    btn.textContent = visible ? 'Dölj facit' : 'Visa facit';
+  }
+
+  function hideAllFacit() {
+    document.querySelectorAll('.facit-content').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.facit-btn').forEach(btn => btn.textContent = 'Visa facit');
+  }
+
+  function checkRecall(btn, isCorrect, explId) {
+    const parent = btn.closest('.qr-options');
+    parent.querySelectorAll('.qr-btn').forEach(b => b.classList.remove('correct', 'incorrect'));
+
+    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+    if (!isCorrect) {
+      parent.querySelectorAll('.qr-btn').forEach(b => {
+        if (b.getAttribute('onclick').includes('true')) {
+          b.classList.add('correct');
+        }
+      });
+    }
+
+    const expl = document.getElementById(explId);
+    if (expl) expl.classList.add('visible');
+  }
+
+  function resetAll() {
+    if (!confirm('Nollställ alla svar?')) return;
+    document.querySelectorAll('textarea, input[type="text"]').forEach(el => el.value = '');
+    document.querySelectorAll('.qr-btn').forEach(b => b.classList.remove('correct', 'incorrect'));
+    document.querySelectorAll('.qr-explanation').forEach(e => e.classList.remove('visible'));
+    hideAllFacit();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
